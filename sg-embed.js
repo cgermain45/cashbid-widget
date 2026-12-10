@@ -36,6 +36,8 @@
 
   (function ensureCss() {
     if (document.querySelector('link[href*="sg-embed.css"], [data-sg-embed-css]')) return;
+    // sg-styles.js on the page carries the stylesheet (for hosts without .css)
+    if (window.SGStyles && window.SGStyles.use("sg-embed.css")) return;
     const me = document.currentScript;
     const base = me && me.src
       ? me.src.replace(/[^\/]*(\?.*)?$/, "")

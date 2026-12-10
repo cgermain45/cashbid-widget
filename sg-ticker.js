@@ -31,6 +31,8 @@
      in CMSs that strip <link> tags from page content. */
   (function ensureCss() {
     if (document.querySelector('link[href*="sg-ticker.css"], style[data-sg-ticker-css]')) return;
+    // sg-styles.js on the page carries the stylesheet (for hosts without .css)
+    if (window.SGStyles && window.SGStyles.use("sg-ticker.css")) return;
     const me = document.currentScript;
     const base = me && me.src
       ? me.src.replace(/[^\/]*(\?.*)?$/, "")
