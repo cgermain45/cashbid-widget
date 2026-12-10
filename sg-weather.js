@@ -26,6 +26,8 @@
      in CMSs that strip <link> tags from page content. */
   (function ensureCss() {
     if (document.querySelector('link[href*="sg-weather.css"], [data-sg-weather-css]')) return;
+    // sg-styles.js on the page carries the stylesheet (for hosts without .css)
+    if (window.SGStyles && window.SGStyles.use("sg-weather.css")) return;
     const me = document.currentScript;
     const base = me && me.src
       ? me.src.replace(/[^\/]*(\?.*)?$/, "")

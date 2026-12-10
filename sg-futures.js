@@ -70,6 +70,8 @@
 
   function ensureCss(file) {
     if (document.querySelector(`link[href*="${file}"], [data-sg-css="${file}"]`)) return;
+    // sg-styles.js on the page carries the stylesheet (for hosts without .css)
+    if (window.SGStyles && window.SGStyles.use(file)) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = SCRIPT_BASE + file;

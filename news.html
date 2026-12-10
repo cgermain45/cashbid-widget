@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>News Ticker</title>
 
-  <link rel="stylesheet" href="sg-ticker.css">
-  <link rel="stylesheet" href="sg-futures.css">
+  <!-- Widget styles come packed in sg-styles.js, so the pages also work
+       from hosts that won't serve .css files (tools/build-styles.py) -->
+  <script src="sg-styles.js" data-load="sg-ticker.css, sg-futures.css"></script>
 
   <style>
     :root {

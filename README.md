@@ -93,3 +93,13 @@ Set the board up on `cashbidquoteboard.html`, click **Embed** in the toolbar, an
 - The Embed dialog can lock the board for visitors and pick a height: `600`/`720`/`900` px, `100vh` (full window), or `auto` (grows with the board; use with Fit to screen off).
 - API keys are never put in the code. Visitors enter their own Barchart OnDemand key, or you can add `data-futures-apikey="…"`, which anyone can read in your page source.
 - Settings can also be written by hand: `data-title`, `data-theme` (dark/light), `data-style` (floor/modern/harvest), `data-locked`, `data-fit`, `data-refresh`, `data-ticker`, `data-futures-ticker`, `data-news-ticker`. See the top of `sg-quoteboard-embed.js`.
+
+## Hosting the files yourself (no .css allowed)
+
+Some site builders accept `.js` and `.html` uploads but not `.css`. `sg-styles.js` carries every stylesheet inside a script, so the files work from any host:
+
+1. Upload all the `.js` and `.html` files, including `sg-styles.js`, into one folder.
+2. Use that folder's address in place of `https://cgermain45.github.io/cashbid-widget/`. For example, the quoteboard embed becomes `<script src="https://your-host/your-folder/sg-quoteboard-embed.js"></script>`. The board page loads from the same folder, and the Embed button writes the right address when you open the board from there.
+3. For standalone widgets, add `<script src="https://your-host/your-folder/sg-styles.js"></script>` before the widget scripts. Each widget then takes its styles from it instead of fetching a `.css` file. Only the styles a widget needs are applied.
+
+After changing any `sg-*.css` file, rebuild with `python3 tools/build-styles.py` and upload the new `sg-styles.js`.

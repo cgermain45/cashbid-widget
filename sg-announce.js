@@ -42,6 +42,8 @@
 
   (function ensureCss() {
     if (document.querySelector('link[href*="sg-announce.css"], [data-sg-announce-css]')) return;
+    // sg-styles.js on the page carries the stylesheet (for hosts without .css)
+    if (window.SGStyles && window.SGStyles.use("sg-announce.css")) return;
     const me = document.currentScript;
     const base = me && me.src
       ? me.src.replace(/[^\/]*(\?.*)?$/, "")
